@@ -28,6 +28,7 @@ import java.time.OffsetDateTime;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -117,6 +118,11 @@ public class InitiateCallback {
   @SerializedName(SERIALIZED_NAME_STIR_SHAKEN)
   @javax.annotation.Nullable
   private StirShaken stirShaken;
+
+  public static final String SERIALIZED_NAME_IDENTITY = "identity";
+  @SerializedName(SERIALIZED_NAME_IDENTITY)
+  @javax.annotation.Nullable
+  private String identity;
 
   public static final String SERIALIZED_NAME_UUI = "uui";
   @SerializedName(SERIALIZED_NAME_UUI)
@@ -364,6 +370,25 @@ public class InitiateCallback {
   }
 
 
+  public InitiateCallback identity(@javax.annotation.Nullable String identity) {
+    this.identity = identity;
+    return this;
+  }
+
+  /**
+   * The STIR/SHAKEN &#x60;Identity&#x60; header value for the inbound call, including its &#x60;info&#x60;, &#x60;alg&#x60; and &#x60;ppt&#x60; parameters. Only present when the [Inbound Transit Identity Header Service](https://www.bandwidth.com/support/en/articles/12823012-stir-shaken-transit-identity-header-services) is turned on for the Location of the called telephone number and the call was signed by the originating carrier. If the call has more than one &#x60;Identity&#x60; header, only the first is included.
+   * @return identity
+   */
+  @javax.annotation.Nullable
+  public String getIdentity() {
+    return identity;
+  }
+
+  public void setIdentity(@javax.annotation.Nullable String identity) {
+    this.identity = identity;
+  }
+
+
   public InitiateCallback uui(@javax.annotation.Nullable String uui) {
     this.uui = uui;
     return this;
@@ -495,15 +520,27 @@ public class InitiateCallback {
         Objects.equals(this.startTime, initiateCallback.startTime) &&
         Objects.equals(this.diversion, initiateCallback.diversion) &&
         Objects.equals(this.stirShaken, initiateCallback.stirShaken) &&
+        Objects.equals(this.identity, initiateCallback.identity) &&
         Objects.equals(this.uui, initiateCallback.uui) &&
         Objects.equals(this.sipCallId, initiateCallback.sipCallId) &&
         Objects.equals(this.sipHeaders, initiateCallback.sipHeaders)&&
         Objects.equals(this.additionalProperties, initiateCallback.additionalProperties);
   }
 
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+  }
+
   @Override
   public int hashCode() {
-    return Objects.hash(eventType, eventTime, accountId, applicationId, from, to, direction, callId, callUrl, startTime, diversion, stirShaken, uui, sipCallId, sipHeaders, additionalProperties);
+    return Objects.hash(eventType, eventTime, accountId, applicationId, from, to, direction, callId, callUrl, startTime, diversion, stirShaken, identity, uui, sipCallId, sipHeaders, additionalProperties);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -522,6 +559,7 @@ public class InitiateCallback {
     sb.append("    startTime: ").append(toIndentedString(startTime)).append("\n");
     sb.append("    diversion: ").append(toIndentedString(diversion)).append("\n");
     sb.append("    stirShaken: ").append(toIndentedString(stirShaken)).append("\n");
+    sb.append("    identity: ").append(toIndentedString(identity)).append("\n");
     sb.append("    uui: ").append(toIndentedString(uui)).append("\n");
     sb.append("    sipCallId: ").append(toIndentedString(sipCallId)).append("\n");
     sb.append("    sipHeaders: ").append(toIndentedString(sipHeaders)).append("\n");
@@ -544,7 +582,7 @@ public class InitiateCallback {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("eventType", "eventTime", "accountId", "applicationId", "from", "to", "direction", "callId", "callUrl", "startTime", "diversion", "stirShaken", "uui", "sipCallId", "sipHeaders"));
+    openapiFields = new HashSet<String>(Arrays.asList("eventType", "eventTime", "accountId", "applicationId", "from", "to", "direction", "callId", "callUrl", "startTime", "diversion", "stirShaken", "identity", "uui", "sipCallId", "sipHeaders"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -595,6 +633,9 @@ public class InitiateCallback {
       // validate the optional field `stirShaken`
       if (jsonObj.get("stirShaken") != null && !jsonObj.get("stirShaken").isJsonNull()) {
         StirShaken.validateJsonElement(jsonObj.get("stirShaken"));
+      }
+      if ((jsonObj.get("identity") != null && !jsonObj.get("identity").isJsonNull()) && !jsonObj.get("identity").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `identity` to be a primitive type in the JSON string but got `%s`", jsonObj.get("identity").toString()));
       }
       if ((jsonObj.get("uui") != null && !jsonObj.get("uui").isJsonNull()) && !jsonObj.get("uui").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `uui` to be a primitive type in the JSON string but got `%s`", jsonObj.get("uui").toString()));
