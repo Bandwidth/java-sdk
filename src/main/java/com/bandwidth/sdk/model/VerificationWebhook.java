@@ -14,7 +14,10 @@
 package com.bandwidth.sdk.model;
 
 import java.util.Objects;
+import com.bandwidth.sdk.model.DecisionSource;
+import com.bandwidth.sdk.model.SubmissionStatus;
 import com.bandwidth.sdk.model.TfvCallbackStatusEnum;
+import com.bandwidth.sdk.model.VerificationStatus;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -22,6 +25,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -66,6 +70,21 @@ public class VerificationWebhook {
   @SerializedName(SERIALIZED_NAME_STATUS)
   @javax.annotation.Nullable
   private TfvCallbackStatusEnum status;
+
+  public static final String SERIALIZED_NAME_DECISION_SOURCE = "decisionSource";
+  @SerializedName(SERIALIZED_NAME_DECISION_SOURCE)
+  @javax.annotation.Nullable
+  private DecisionSource decisionSource;
+
+  public static final String SERIALIZED_NAME_VERIFICATION_STATUS = "verificationStatus";
+  @SerializedName(SERIALIZED_NAME_VERIFICATION_STATUS)
+  @javax.annotation.Nullable
+  private VerificationStatus verificationStatus;
+
+  public static final String SERIALIZED_NAME_SUBMISSION_STATUS = "submissionStatus";
+  @SerializedName(SERIALIZED_NAME_SUBMISSION_STATUS)
+  @javax.annotation.Nullable
+  private SubmissionStatus submissionStatus;
 
   public static final String SERIALIZED_NAME_INTERNAL_TICKET_NUMBER = "internalTicketNumber";
   @SerializedName(SERIALIZED_NAME_INTERNAL_TICKET_NUMBER)
@@ -129,6 +148,63 @@ public class VerificationWebhook {
 
   public void setStatus(@javax.annotation.Nullable TfvCallbackStatusEnum status) {
     this.status = status;
+  }
+
+
+  public VerificationWebhook decisionSource(@javax.annotation.Nullable DecisionSource decisionSource) {
+    this.decisionSource = decisionSource;
+    return this;
+  }
+
+  /**
+   * Get decisionSource
+   * @return decisionSource
+   */
+  @javax.annotation.Nullable
+  public DecisionSource getDecisionSource() {
+    return decisionSource;
+  }
+
+  public void setDecisionSource(@javax.annotation.Nullable DecisionSource decisionSource) {
+    this.decisionSource = decisionSource;
+  }
+
+
+  public VerificationWebhook verificationStatus(@javax.annotation.Nullable VerificationStatus verificationStatus) {
+    this.verificationStatus = verificationStatus;
+    return this;
+  }
+
+  /**
+   * Get verificationStatus
+   * @return verificationStatus
+   */
+  @javax.annotation.Nullable
+  public VerificationStatus getVerificationStatus() {
+    return verificationStatus;
+  }
+
+  public void setVerificationStatus(@javax.annotation.Nullable VerificationStatus verificationStatus) {
+    this.verificationStatus = verificationStatus;
+  }
+
+
+  public VerificationWebhook submissionStatus(@javax.annotation.Nullable SubmissionStatus submissionStatus) {
+    this.submissionStatus = submissionStatus;
+    return this;
+  }
+
+  /**
+   * Get submissionStatus
+   * @return submissionStatus
+   */
+  @javax.annotation.Nullable
+  public SubmissionStatus getSubmissionStatus() {
+    return submissionStatus;
+  }
+
+  public void setSubmissionStatus(@javax.annotation.Nullable SubmissionStatus submissionStatus) {
+    this.submissionStatus = submissionStatus;
   }
 
 
@@ -208,13 +284,27 @@ public class VerificationWebhook {
     return Objects.equals(this.accountId, verificationWebhook.accountId) &&
         Objects.equals(this.phoneNumber, verificationWebhook.phoneNumber) &&
         Objects.equals(this.status, verificationWebhook.status) &&
+        Objects.equals(this.decisionSource, verificationWebhook.decisionSource) &&
+        Objects.equals(this.verificationStatus, verificationWebhook.verificationStatus) &&
+        Objects.equals(this.submissionStatus, verificationWebhook.submissionStatus) &&
         Objects.equals(this.internalTicketNumber, verificationWebhook.internalTicketNumber)&&
         Objects.equals(this.additionalProperties, verificationWebhook.additionalProperties);
   }
 
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+  }
+
   @Override
   public int hashCode() {
-    return Objects.hash(accountId, phoneNumber, status, internalTicketNumber, additionalProperties);
+    return Objects.hash(accountId, phoneNumber, status, decisionSource, verificationStatus, submissionStatus, internalTicketNumber, additionalProperties);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -224,6 +314,9 @@ public class VerificationWebhook {
     sb.append("    accountId: ").append(toIndentedString(accountId)).append("\n");
     sb.append("    phoneNumber: ").append(toIndentedString(phoneNumber)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    decisionSource: ").append(toIndentedString(decisionSource)).append("\n");
+    sb.append("    verificationStatus: ").append(toIndentedString(verificationStatus)).append("\n");
+    sb.append("    submissionStatus: ").append(toIndentedString(submissionStatus)).append("\n");
     sb.append("    internalTicketNumber: ").append(toIndentedString(internalTicketNumber)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -244,7 +337,7 @@ public class VerificationWebhook {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("accountId", "phoneNumber", "status", "internalTicketNumber"));
+    openapiFields = new HashSet<String>(Arrays.asList("accountId", "phoneNumber", "status", "decisionSource", "verificationStatus", "submissionStatus", "internalTicketNumber"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -272,6 +365,18 @@ public class VerificationWebhook {
       // validate the optional field `status`
       if (jsonObj.get("status") != null && !jsonObj.get("status").isJsonNull()) {
         TfvCallbackStatusEnum.validateJsonElement(jsonObj.get("status"));
+      }
+      // validate the optional field `decisionSource`
+      if (jsonObj.get("decisionSource") != null && !jsonObj.get("decisionSource").isJsonNull()) {
+        DecisionSource.validateJsonElement(jsonObj.get("decisionSource"));
+      }
+      // validate the optional field `verificationStatus`
+      if (jsonObj.get("verificationStatus") != null && !jsonObj.get("verificationStatus").isJsonNull()) {
+        VerificationStatus.validateJsonElement(jsonObj.get("verificationStatus"));
+      }
+      // validate the optional field `submissionStatus`
+      if (jsonObj.get("submissionStatus") != null && !jsonObj.get("submissionStatus").isJsonNull()) {
+        SubmissionStatus.validateJsonElement(jsonObj.get("submissionStatus"));
       }
       if ((jsonObj.get("internalTicketNumber") != null && !jsonObj.get("internalTicketNumber").isJsonNull()) && !jsonObj.get("internalTicketNumber").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `internalTicketNumber` to be a primitive type in the JSON string but got `%s`", jsonObj.get("internalTicketNumber").toString()));

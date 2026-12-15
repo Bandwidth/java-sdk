@@ -15,8 +15,11 @@ package com.bandwidth.sdk.model;
 
 import java.util.Objects;
 import com.bandwidth.sdk.model.AdditionalDenialReason;
+import com.bandwidth.sdk.model.DecisionSource;
+import com.bandwidth.sdk.model.SubmissionStatus;
 import com.bandwidth.sdk.model.TfvStatusEnum;
 import com.bandwidth.sdk.model.TfvSubmissionInfo;
+import com.bandwidth.sdk.model.VerificationStatus;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -83,6 +86,11 @@ public class TfvStatus {
   @javax.annotation.Nullable
   private Integer denialStatusCode;
 
+  public static final String SERIALIZED_NAME_REJECTION_CODE = "rejectionCode";
+  @SerializedName(SERIALIZED_NAME_REJECTION_CODE)
+  @javax.annotation.Nullable
+  private String rejectionCode;
+
   public static final String SERIALIZED_NAME_ADDITIONAL_DENIAL_REASONS = "additionalDenialReasons";
   @SerializedName(SERIALIZED_NAME_ADDITIONAL_DENIAL_REASONS)
   @javax.annotation.Nullable
@@ -92,6 +100,21 @@ public class TfvStatus {
   @SerializedName(SERIALIZED_NAME_RESUBMIT_ALLOWED)
   @javax.annotation.Nullable
   private Boolean resubmitAllowed;
+
+  public static final String SERIALIZED_NAME_DECISION_SOURCE = "decisionSource";
+  @SerializedName(SERIALIZED_NAME_DECISION_SOURCE)
+  @javax.annotation.Nullable
+  private DecisionSource decisionSource;
+
+  public static final String SERIALIZED_NAME_VERIFICATION_STATUS = "verificationStatus";
+  @SerializedName(SERIALIZED_NAME_VERIFICATION_STATUS)
+  @javax.annotation.Nullable
+  private VerificationStatus verificationStatus;
+
+  public static final String SERIALIZED_NAME_SUBMISSION_STATUS = "submissionStatus";
+  @SerializedName(SERIALIZED_NAME_SUBMISSION_STATUS)
+  @javax.annotation.Nullable
+  private SubmissionStatus submissionStatus;
 
   public static final String SERIALIZED_NAME_CREATED_DATE_TIME = "createdDateTime";
   @SerializedName(SERIALIZED_NAME_CREATED_DATE_TIME)
@@ -221,6 +244,25 @@ public class TfvStatus {
   }
 
 
+  public TfvStatus rejectionCode(@javax.annotation.Nullable String rejectionCode) {
+    this.rejectionCode = rejectionCode;
+    return this;
+  }
+
+  /**
+   * Code for the denial reason, as a string.  - Codes from Bandwidth&#39;s review have a &#x60;TF-&#x60; prefix (for example, &#x60;TF-4001&#x60;). - Codes from Bandwidth&#39;s third-party verification partner have no prefix (for example, &#x60;4001&#x60; or &#x60;1101&#x60;).  The numeric part matches the integer denial code returned alongside it.  For a list of rejection codes and what they mean, see [Bandwidth Toll-Free Vetting Rejection Reasons](https://www.bandwidth.com/support/en/articles/18182873-bandwidth-toll-free-vetting-rejection-reasons).  **This field will be present starting February 2, 2027.**
+   * @return rejectionCode
+   */
+  @javax.annotation.Nullable
+  public String getRejectionCode() {
+    return rejectionCode;
+  }
+
+  public void setRejectionCode(@javax.annotation.Nullable String rejectionCode) {
+    this.rejectionCode = rejectionCode;
+  }
+
+
   public TfvStatus additionalDenialReasons(@javax.annotation.Nullable List<AdditionalDenialReason> additionalDenialReasons) {
     this.additionalDenialReasons = additionalDenialReasons;
     return this;
@@ -264,6 +306,63 @@ public class TfvStatus {
 
   public void setResubmitAllowed(@javax.annotation.Nullable Boolean resubmitAllowed) {
     this.resubmitAllowed = resubmitAllowed;
+  }
+
+
+  public TfvStatus decisionSource(@javax.annotation.Nullable DecisionSource decisionSource) {
+    this.decisionSource = decisionSource;
+    return this;
+  }
+
+  /**
+   * Get decisionSource
+   * @return decisionSource
+   */
+  @javax.annotation.Nullable
+  public DecisionSource getDecisionSource() {
+    return decisionSource;
+  }
+
+  public void setDecisionSource(@javax.annotation.Nullable DecisionSource decisionSource) {
+    this.decisionSource = decisionSource;
+  }
+
+
+  public TfvStatus verificationStatus(@javax.annotation.Nullable VerificationStatus verificationStatus) {
+    this.verificationStatus = verificationStatus;
+    return this;
+  }
+
+  /**
+   * Get verificationStatus
+   * @return verificationStatus
+   */
+  @javax.annotation.Nullable
+  public VerificationStatus getVerificationStatus() {
+    return verificationStatus;
+  }
+
+  public void setVerificationStatus(@javax.annotation.Nullable VerificationStatus verificationStatus) {
+    this.verificationStatus = verificationStatus;
+  }
+
+
+  public TfvStatus submissionStatus(@javax.annotation.Nullable SubmissionStatus submissionStatus) {
+    this.submissionStatus = submissionStatus;
+    return this;
+  }
+
+  /**
+   * Get submissionStatus
+   * @return submissionStatus
+   */
+  @javax.annotation.Nullable
+  public SubmissionStatus getSubmissionStatus() {
+    return submissionStatus;
+  }
+
+  public void setSubmissionStatus(@javax.annotation.Nullable SubmissionStatus submissionStatus) {
+    this.submissionStatus = submissionStatus;
   }
 
 
@@ -440,8 +539,12 @@ public class TfvStatus {
         Objects.equals(this.internalTicketNumber, tfvStatus.internalTicketNumber) &&
         Objects.equals(this.declineReasonDescription, tfvStatus.declineReasonDescription) &&
         Objects.equals(this.denialStatusCode, tfvStatus.denialStatusCode) &&
+        Objects.equals(this.rejectionCode, tfvStatus.rejectionCode) &&
         Objects.equals(this.additionalDenialReasons, tfvStatus.additionalDenialReasons) &&
         Objects.equals(this.resubmitAllowed, tfvStatus.resubmitAllowed) &&
+        Objects.equals(this.decisionSource, tfvStatus.decisionSource) &&
+        Objects.equals(this.verificationStatus, tfvStatus.verificationStatus) &&
+        Objects.equals(this.submissionStatus, tfvStatus.submissionStatus) &&
         Objects.equals(this.createdDateTime, tfvStatus.createdDateTime) &&
         Objects.equals(this.modifiedDateTime, tfvStatus.modifiedDateTime) &&
         Objects.equals(this.submission, tfvStatus.submission) &&
@@ -457,7 +560,7 @@ public class TfvStatus {
 
   @Override
   public int hashCode() {
-    return Objects.hash(phoneNumber, status, internalTicketNumber, declineReasonDescription, denialStatusCode, additionalDenialReasons, resubmitAllowed, createdDateTime, modifiedDateTime, submission, blocked, blockedReason, cvToken, additionalProperties);
+    return Objects.hash(phoneNumber, status, internalTicketNumber, declineReasonDescription, denialStatusCode, rejectionCode, additionalDenialReasons, resubmitAllowed, decisionSource, verificationStatus, submissionStatus, createdDateTime, modifiedDateTime, submission, blocked, blockedReason, cvToken, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -476,8 +579,12 @@ public class TfvStatus {
     sb.append("    internalTicketNumber: ").append(toIndentedString(internalTicketNumber)).append("\n");
     sb.append("    declineReasonDescription: ").append(toIndentedString(declineReasonDescription)).append("\n");
     sb.append("    denialStatusCode: ").append(toIndentedString(denialStatusCode)).append("\n");
+    sb.append("    rejectionCode: ").append(toIndentedString(rejectionCode)).append("\n");
     sb.append("    additionalDenialReasons: ").append(toIndentedString(additionalDenialReasons)).append("\n");
     sb.append("    resubmitAllowed: ").append(toIndentedString(resubmitAllowed)).append("\n");
+    sb.append("    decisionSource: ").append(toIndentedString(decisionSource)).append("\n");
+    sb.append("    verificationStatus: ").append(toIndentedString(verificationStatus)).append("\n");
+    sb.append("    submissionStatus: ").append(toIndentedString(submissionStatus)).append("\n");
     sb.append("    createdDateTime: ").append(toIndentedString(createdDateTime)).append("\n");
     sb.append("    modifiedDateTime: ").append(toIndentedString(modifiedDateTime)).append("\n");
     sb.append("    submission: ").append(toIndentedString(submission)).append("\n");
@@ -503,7 +610,7 @@ public class TfvStatus {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("phoneNumber", "status", "internalTicketNumber", "declineReasonDescription", "denialStatusCode", "additionalDenialReasons", "resubmitAllowed", "createdDateTime", "modifiedDateTime", "submission", "blocked", "blockedReason", "cvToken"));
+    openapiFields = new HashSet<String>(Arrays.asList("phoneNumber", "status", "internalTicketNumber", "declineReasonDescription", "denialStatusCode", "rejectionCode", "additionalDenialReasons", "resubmitAllowed", "decisionSource", "verificationStatus", "submissionStatus", "createdDateTime", "modifiedDateTime", "submission", "blocked", "blockedReason", "cvToken"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -535,6 +642,9 @@ public class TfvStatus {
       if ((jsonObj.get("declineReasonDescription") != null && !jsonObj.get("declineReasonDescription").isJsonNull()) && !jsonObj.get("declineReasonDescription").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `declineReasonDescription` to be a primitive type in the JSON string but got `%s`", jsonObj.get("declineReasonDescription").toString()));
       }
+      if ((jsonObj.get("rejectionCode") != null && !jsonObj.get("rejectionCode").isJsonNull()) && !jsonObj.get("rejectionCode").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `rejectionCode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("rejectionCode").toString()));
+      }
       if (jsonObj.get("additionalDenialReasons") != null && !jsonObj.get("additionalDenialReasons").isJsonNull()) {
         JsonArray jsonArrayadditionalDenialReasons = jsonObj.getAsJsonArray("additionalDenialReasons");
         if (jsonArrayadditionalDenialReasons != null) {
@@ -548,6 +658,18 @@ public class TfvStatus {
             AdditionalDenialReason.validateJsonElement(jsonArrayadditionalDenialReasons.get(i));
           };
         }
+      }
+      // validate the optional field `decisionSource`
+      if (jsonObj.get("decisionSource") != null && !jsonObj.get("decisionSource").isJsonNull()) {
+        DecisionSource.validateJsonElement(jsonObj.get("decisionSource"));
+      }
+      // validate the optional field `verificationStatus`
+      if (jsonObj.get("verificationStatus") != null && !jsonObj.get("verificationStatus").isJsonNull()) {
+        VerificationStatus.validateJsonElement(jsonObj.get("verificationStatus"));
+      }
+      // validate the optional field `submissionStatus`
+      if (jsonObj.get("submissionStatus") != null && !jsonObj.get("submissionStatus").isJsonNull()) {
+        SubmissionStatus.validateJsonElement(jsonObj.get("submissionStatus"));
       }
       // validate the optional field `submission`
       if (jsonObj.get("submission") != null && !jsonObj.get("submission").isJsonNull()) {
