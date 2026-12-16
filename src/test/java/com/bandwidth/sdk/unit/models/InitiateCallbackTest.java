@@ -43,6 +43,7 @@ public class InitiateCallbackTest {
             .startTime(OffsetDateTime.now())
             .diversion(new Diversion())
             .stirShaken(new StirShaken())
+            .identity("identity")
             .uui("uui")
             .sipCallId("sipCallId")
             .sipHeaders(Map.of(
@@ -152,6 +153,14 @@ public class InitiateCallbackTest {
     @Test
     public void stirShakenTest() {
         assertThat(model.getStirShaken(), instanceOf(StirShaken.class));
+    }
+
+    /**
+     * Test the property 'identity'
+     */
+    @Test
+    public void identityTest() {
+        assertThat(model.getIdentity(), instanceOf(String.class));
     }
 
     /**
