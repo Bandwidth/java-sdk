@@ -17,7 +17,7 @@ lazy val root = (project in file(".")).
       "jakarta.ws.rs" % "jakarta.ws.rs-api" % "2.1.6",
       "com.fasterxml.jackson.core" % "jackson-annotations" % "2.22",
       "org.openapitools" % "jackson-databind-nullable" % "0.2.13",
-      "org.json" % "json" % "20250517",
+      "org.json" % "json" % "20260719",
       "org.apache.oltu.oauth2" % "org.apache.oltu.oauth2.client" % "1.0.2",
       "io.gsonfire" % "gson-fire" % "1.9.0" % "compile",
       "jakarta.annotation" % "jakarta.annotation-api" % "1.3.5" % "compile",
