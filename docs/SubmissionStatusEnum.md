@@ -1,6 +1,6 @@
 
 
-# SubmissionStatus
+# SubmissionStatusEnum
 
 ## Enum
 

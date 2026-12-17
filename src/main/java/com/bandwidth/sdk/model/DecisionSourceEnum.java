@@ -26,8 +26,8 @@ import com.google.gson.stream.JsonWriter;
 /**
  * Who made the verification decision for the toll-free number.  - &#x60;BANDWIDTH&#x60;: Bandwidth made the decision. - &#x60;PARTNER&#x60;: Bandwidth&#39;s third-party verification partner made the decision.  This field is &#x60;null&#x60; or omitted if no decision has been made.  **This field will be present starting February 2, 2027.**
  */
-@JsonAdapter(DecisionSource.Adapter.class)
-public enum DecisionSource {
+@JsonAdapter(DecisionSourceEnum.Adapter.class)
+public enum DecisionSourceEnum {
   
   BANDWIDTH("BANDWIDTH"),
   
@@ -35,7 +35,7 @@ public enum DecisionSource {
 
   private String value;
 
-  DecisionSource(String value) {
+  DecisionSourceEnum(String value) {
     this.value = value;
   }
 
@@ -48,8 +48,8 @@ public enum DecisionSource {
     return String.valueOf(value);
   }
 
-  public static DecisionSource fromValue(String value) {
-    for (DecisionSource b : DecisionSource.values()) {
+  public static DecisionSourceEnum fromValue(String value) {
+    for (DecisionSourceEnum b : DecisionSourceEnum.values()) {
       if (b.value.equalsIgnoreCase(value)) {
         return b;
       }
@@ -57,22 +57,22 @@ public enum DecisionSource {
     return null;
   }
 
-  public static class Adapter extends TypeAdapter<DecisionSource> {
+  public static class Adapter extends TypeAdapter<DecisionSourceEnum> {
     @Override
-    public void write(final JsonWriter jsonWriter, final DecisionSource enumeration) throws IOException {
+    public void write(final JsonWriter jsonWriter, final DecisionSourceEnum enumeration) throws IOException {
       jsonWriter.value(enumeration.getValue());
     }
 
     @Override
-    public DecisionSource read(final JsonReader jsonReader) throws IOException {
+    public DecisionSourceEnum read(final JsonReader jsonReader) throws IOException {
       String value = jsonReader.nextString();
-      return DecisionSource.fromValue(value);
+      return DecisionSourceEnum.fromValue(value);
     }
   }
 
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
     String value = jsonElement.getAsString();
-    DecisionSource.fromValue(value);
+    DecisionSourceEnum.fromValue(value);
   }
 }
 

@@ -15,11 +15,11 @@ package com.bandwidth.sdk.model;
 
 import java.util.Objects;
 import com.bandwidth.sdk.model.AdditionalDenialReason;
-import com.bandwidth.sdk.model.DecisionSource;
-import com.bandwidth.sdk.model.SubmissionStatus;
+import com.bandwidth.sdk.model.DecisionSourceEnum;
+import com.bandwidth.sdk.model.SubmissionStatusEnum;
 import com.bandwidth.sdk.model.TfvStatusEnum;
 import com.bandwidth.sdk.model.TfvSubmissionInfo;
-import com.bandwidth.sdk.model.VerificationStatus;
+import com.bandwidth.sdk.model.VerificationStatusEnum;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -104,17 +104,17 @@ public class TfvStatus {
   public static final String SERIALIZED_NAME_DECISION_SOURCE = "decisionSource";
   @SerializedName(SERIALIZED_NAME_DECISION_SOURCE)
   @javax.annotation.Nullable
-  private DecisionSource decisionSource;
+  private DecisionSourceEnum decisionSource;
 
   public static final String SERIALIZED_NAME_VERIFICATION_STATUS = "verificationStatus";
   @SerializedName(SERIALIZED_NAME_VERIFICATION_STATUS)
   @javax.annotation.Nullable
-  private VerificationStatus verificationStatus;
+  private VerificationStatusEnum verificationStatus;
 
   public static final String SERIALIZED_NAME_SUBMISSION_STATUS = "submissionStatus";
   @SerializedName(SERIALIZED_NAME_SUBMISSION_STATUS)
   @javax.annotation.Nullable
-  private SubmissionStatus submissionStatus;
+  private SubmissionStatusEnum submissionStatus;
 
   public static final String SERIALIZED_NAME_CREATED_DATE_TIME = "createdDateTime";
   @SerializedName(SERIALIZED_NAME_CREATED_DATE_TIME)
@@ -309,7 +309,7 @@ public class TfvStatus {
   }
 
 
-  public TfvStatus decisionSource(@javax.annotation.Nullable DecisionSource decisionSource) {
+  public TfvStatus decisionSource(@javax.annotation.Nullable DecisionSourceEnum decisionSource) {
     this.decisionSource = decisionSource;
     return this;
   }
@@ -319,16 +319,16 @@ public class TfvStatus {
    * @return decisionSource
    */
   @javax.annotation.Nullable
-  public DecisionSource getDecisionSource() {
+  public DecisionSourceEnum getDecisionSource() {
     return decisionSource;
   }
 
-  public void setDecisionSource(@javax.annotation.Nullable DecisionSource decisionSource) {
+  public void setDecisionSource(@javax.annotation.Nullable DecisionSourceEnum decisionSource) {
     this.decisionSource = decisionSource;
   }
 
 
-  public TfvStatus verificationStatus(@javax.annotation.Nullable VerificationStatus verificationStatus) {
+  public TfvStatus verificationStatus(@javax.annotation.Nullable VerificationStatusEnum verificationStatus) {
     this.verificationStatus = verificationStatus;
     return this;
   }
@@ -338,16 +338,16 @@ public class TfvStatus {
    * @return verificationStatus
    */
   @javax.annotation.Nullable
-  public VerificationStatus getVerificationStatus() {
+  public VerificationStatusEnum getVerificationStatus() {
     return verificationStatus;
   }
 
-  public void setVerificationStatus(@javax.annotation.Nullable VerificationStatus verificationStatus) {
+  public void setVerificationStatus(@javax.annotation.Nullable VerificationStatusEnum verificationStatus) {
     this.verificationStatus = verificationStatus;
   }
 
 
-  public TfvStatus submissionStatus(@javax.annotation.Nullable SubmissionStatus submissionStatus) {
+  public TfvStatus submissionStatus(@javax.annotation.Nullable SubmissionStatusEnum submissionStatus) {
     this.submissionStatus = submissionStatus;
     return this;
   }
@@ -357,11 +357,11 @@ public class TfvStatus {
    * @return submissionStatus
    */
   @javax.annotation.Nullable
-  public SubmissionStatus getSubmissionStatus() {
+  public SubmissionStatusEnum getSubmissionStatus() {
     return submissionStatus;
   }
 
-  public void setSubmissionStatus(@javax.annotation.Nullable SubmissionStatus submissionStatus) {
+  public void setSubmissionStatus(@javax.annotation.Nullable SubmissionStatusEnum submissionStatus) {
     this.submissionStatus = submissionStatus;
   }
 
@@ -661,15 +661,15 @@ public class TfvStatus {
       }
       // validate the optional field `decisionSource`
       if (jsonObj.get("decisionSource") != null && !jsonObj.get("decisionSource").isJsonNull()) {
-        DecisionSource.validateJsonElement(jsonObj.get("decisionSource"));
+        DecisionSourceEnum.validateJsonElement(jsonObj.get("decisionSource"));
       }
       // validate the optional field `verificationStatus`
       if (jsonObj.get("verificationStatus") != null && !jsonObj.get("verificationStatus").isJsonNull()) {
-        VerificationStatus.validateJsonElement(jsonObj.get("verificationStatus"));
+        VerificationStatusEnum.validateJsonElement(jsonObj.get("verificationStatus"));
       }
       // validate the optional field `submissionStatus`
       if (jsonObj.get("submissionStatus") != null && !jsonObj.get("submissionStatus").isJsonNull()) {
-        SubmissionStatus.validateJsonElement(jsonObj.get("submissionStatus"));
+        SubmissionStatusEnum.validateJsonElement(jsonObj.get("submissionStatus"));
       }
       // validate the optional field `submission`
       if (jsonObj.get("submission") != null && !jsonObj.get("submission").isJsonNull()) {

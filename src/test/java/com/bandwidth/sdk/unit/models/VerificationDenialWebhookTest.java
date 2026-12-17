@@ -16,6 +16,9 @@ import org.junit.jupiter.api.Test;
 
 import com.bandwidth.sdk.model.VerificationDenialWebhook;
 import com.bandwidth.sdk.model.AdditionalDenialReason;
+import com.bandwidth.sdk.model.DecisionSourceEnum;
+import com.bandwidth.sdk.model.VerificationStatusEnum;
+import com.bandwidth.sdk.model.SubmissionStatusEnum;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 
@@ -35,10 +38,14 @@ public class VerificationDenialWebhookTest {
             .additionalDenialReasons(new ArrayList<AdditionalDenialReason>(Arrays.asList(new AdditionalDenialReason())))
             .declineReasonDescription("declineReasonDescription")
             .denialStatusCode(1234)
+            .rejectionCode("TF-4001")
             .internalTicketNumber(UUID.randomUUID().toString())
             .phoneNumber("phoneNumber")
             .resubmitAllowed(true)
             .status("status")
+            .decisionSource(DecisionSourceEnum.BANDWIDTH)
+            .verificationStatus(VerificationStatusEnum.VERIFIED)
+            .submissionStatus(SubmissionStatusEnum.APPROVED)
             .blocked(true)
             .blockedReason("blockedReason");
 
@@ -83,6 +90,14 @@ public class VerificationDenialWebhookTest {
     }
 
     /**
+     * Test the property 'rejectionCode'
+     */
+    @Test
+    public void rejectionCodeTest() {
+        assertThat(model.getRejectionCode(), instanceOf(String.class));
+    }
+
+    /**
      * Test the property 'internalTicketNumber'
      */
     @Test
@@ -112,6 +127,30 @@ public class VerificationDenialWebhookTest {
     @Test
     public void statusTest() {
         assertThat(model.getStatus(), instanceOf(String.class));
+    }
+
+    /**
+     * Test the property 'decisionSource'
+     */
+    @Test
+    public void decisionSourceTest() {
+        assertThat(model.getDecisionSource(), instanceOf(DecisionSourceEnum.class));
+    }
+
+    /**
+     * Test the property 'verificationStatus'
+     */
+    @Test
+    public void verificationStatusTest() {
+        assertThat(model.getVerificationStatus(), instanceOf(VerificationStatusEnum.class));
+    }
+
+    /**
+     * Test the property 'submissionStatus'
+     */
+    @Test
+    public void submissionStatusTest() {
+        assertThat(model.getSubmissionStatus(), instanceOf(SubmissionStatusEnum.class));
     }
 
     /**

@@ -21,9 +21,12 @@ import java.util.Arrays;
 import java.util.UUID;
 
 import com.bandwidth.sdk.model.AdditionalDenialReason;
+import com.bandwidth.sdk.model.DecisionSourceEnum;
+import com.bandwidth.sdk.model.SubmissionStatusEnum;
 import com.bandwidth.sdk.model.TfvStatus;
 import com.bandwidth.sdk.model.TfvStatusEnum;
 import com.bandwidth.sdk.model.TfvSubmissionInfo;
+import com.bandwidth.sdk.model.VerificationStatusEnum;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.CoreMatchers.instanceOf;
@@ -38,12 +41,16 @@ public class TfvStatusTest {
             .internalTicketNumber(UUID.randomUUID().toString())
             .declineReasonDescription("declineReasonDescription")
             .denialStatusCode(123)
+            .rejectionCode("TF-4001")
             .additionalDenialReasons(new ArrayList<AdditionalDenialReason>(Arrays.asList(
                     new AdditionalDenialReason()
                             .statusCode(403)
                             .reason("Forbidden")
                             .resubmitAllowed(true))))
             .resubmitAllowed(true)
+            .decisionSource(DecisionSourceEnum.BANDWIDTH)
+            .verificationStatus(VerificationStatusEnum.VERIFIED)
+            .submissionStatus(SubmissionStatusEnum.APPROVED)
             .createdDateTime(OffsetDateTime.now())
             .modifiedDateTime(OffsetDateTime.now())
             .submission(new TfvSubmissionInfo())
@@ -100,6 +107,14 @@ public class TfvStatusTest {
     }
 
     /**
+     * Test the property 'rejectionCode'
+     */
+    @Test
+    public void rejectionCodeTest() {
+        assertThat(model.getRejectionCode(), instanceOf(String.class));
+    }
+
+    /**
      * Test the property 'additionalDenialReasons'
      */
     @Test
@@ -113,6 +128,30 @@ public class TfvStatusTest {
     @Test
     public void resubmitAllowedTest() {
         assertThat(model.getResubmitAllowed(), instanceOf(Boolean.class));
+    }
+
+    /**
+     * Test the property 'decisionSource'
+     */
+    @Test
+    public void decisionSourceTest() {
+        assertThat(model.getDecisionSource(), instanceOf(DecisionSourceEnum.class));
+    }
+
+    /**
+     * Test the property 'verificationStatus'
+     */
+    @Test
+    public void verificationStatusTest() {
+        assertThat(model.getVerificationStatus(), instanceOf(VerificationStatusEnum.class));
+    }
+
+    /**
+     * Test the property 'submissionStatus'
+     */
+    @Test
+    public void submissionStatusTest() {
+        assertThat(model.getSubmissionStatus(), instanceOf(SubmissionStatusEnum.class));
     }
 
     /**

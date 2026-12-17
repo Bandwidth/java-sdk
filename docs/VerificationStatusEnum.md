@@ -1,6 +1,6 @@
 
 
-# VerificationStatus
+# VerificationStatusEnum
 
 ## Enum
 
