@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -65,6 +66,11 @@ public class AdditionalDenialReason {
   @SerializedName(SERIALIZED_NAME_RESUBMIT_ALLOWED)
   @javax.annotation.Nonnull
   private Boolean resubmitAllowed;
+
+  public static final String SERIALIZED_NAME_REJECTION_CODE = "rejectionCode";
+  @SerializedName(SERIALIZED_NAME_REJECTION_CODE)
+  @javax.annotation.Nullable
+  private String rejectionCode;
 
   public AdditionalDenialReason() {
   }
@@ -125,6 +131,25 @@ public class AdditionalDenialReason {
     this.resubmitAllowed = resubmitAllowed;
   }
 
+
+  public AdditionalDenialReason rejectionCode(@javax.annotation.Nullable String rejectionCode) {
+    this.rejectionCode = rejectionCode;
+    return this;
+  }
+
+  /**
+   * Code for the denial reason, as a string.  - Codes from Bandwidth&#39;s review have a &#x60;TF-&#x60; prefix (for example, &#x60;TF-4001&#x60;). - Codes from Bandwidth&#39;s third-party verification partner have no prefix (for example, &#x60;4001&#x60; or &#x60;1101&#x60;).  The numeric part matches the integer denial code returned alongside it.  For a list of rejection codes and what they mean, see [Bandwidth Toll-Free Vetting Rejection Reasons](https://www.bandwidth.com/support/en/articles/18182873-bandwidth-toll-free-vetting-rejection-reasons).  **This field will be present starting February 2, 2027.**
+   * @return rejectionCode
+   */
+  @javax.annotation.Nullable
+  public String getRejectionCode() {
+    return rejectionCode;
+  }
+
+  public void setRejectionCode(@javax.annotation.Nullable String rejectionCode) {
+    this.rejectionCode = rejectionCode;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -182,13 +207,25 @@ public class AdditionalDenialReason {
     AdditionalDenialReason additionalDenialReason = (AdditionalDenialReason) o;
     return Objects.equals(this.statusCode, additionalDenialReason.statusCode) &&
         Objects.equals(this.reason, additionalDenialReason.reason) &&
-        Objects.equals(this.resubmitAllowed, additionalDenialReason.resubmitAllowed)&&
+        Objects.equals(this.resubmitAllowed, additionalDenialReason.resubmitAllowed) &&
+        Objects.equals(this.rejectionCode, additionalDenialReason.rejectionCode)&&
         Objects.equals(this.additionalProperties, additionalDenialReason.additionalProperties);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(statusCode, reason, resubmitAllowed, additionalProperties);
+    return Objects.hash(statusCode, reason, resubmitAllowed, rejectionCode, additionalProperties);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -198,6 +235,7 @@ public class AdditionalDenialReason {
     sb.append("    statusCode: ").append(toIndentedString(statusCode)).append("\n");
     sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     sb.append("    resubmitAllowed: ").append(toIndentedString(resubmitAllowed)).append("\n");
+    sb.append("    rejectionCode: ").append(toIndentedString(rejectionCode)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -217,7 +255,7 @@ public class AdditionalDenialReason {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("statusCode", "reason", "resubmitAllowed"));
+    openapiFields = new HashSet<String>(Arrays.asList("statusCode", "reason", "resubmitAllowed", "rejectionCode"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("statusCode", "reason", "resubmitAllowed"));
@@ -245,6 +283,9 @@ public class AdditionalDenialReason {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if (!jsonObj.get("reason").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `reason` to be a primitive type in the JSON string but got `%s`", jsonObj.get("reason").toString()));
+      }
+      if ((jsonObj.get("rejectionCode") != null && !jsonObj.get("rejectionCode").isJsonNull()) && !jsonObj.get("rejectionCode").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `rejectionCode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("rejectionCode").toString()));
       }
   }
 

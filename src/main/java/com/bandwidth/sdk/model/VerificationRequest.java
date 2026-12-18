@@ -254,7 +254,7 @@ public class VerificationRequest {
   }
 
   /**
-   * The category of the use case.
+   * The category of the use case. Must be a single value that exactly matches one of the values returned by &#x60;GET /tollFreeVerification/useCases&#x60;. Starting February 2, 2027, requests with a value that is not on that list will be rejected.
    * @return useCase
    */
   @javax.annotation.Nonnull
@@ -368,7 +368,7 @@ public class VerificationRequest {
   }
 
   /**
-   * The Toll-Free Verification request privacy policy URL.
+   * The Toll-Free Verification request privacy policy URL. This field will become required in February 2027.
    * @return privacyPolicyUrl
    */
   @javax.annotation.Nullable
@@ -387,7 +387,7 @@ public class VerificationRequest {
   }
 
   /**
-   * The Toll-Free Verification request terms and conditions policy URL.
+   * The Toll-Free Verification request terms and conditions policy URL. This field will become required in February 2027.
    * @return termsAndConditionsUrl
    */
   @javax.annotation.Nullable

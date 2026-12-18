@@ -26,7 +26,8 @@ public class AdditionalDenialReasonTest {
     private final AdditionalDenialReason model = new AdditionalDenialReason()
             .statusCode(403)
             .reason("Forbidden")
-            .resubmitAllowed(true);
+            .resubmitAllowed(true)
+            .rejectionCode("TF-4001");
 
     /**
      * Model tests for AdditionalDenialReason
@@ -58,6 +59,14 @@ public class AdditionalDenialReasonTest {
     @Test
     public void resubmitAllowedTest() {
         assertThat(model.getResubmitAllowed(), instanceOf(Boolean.class));
+    }
+
+    /**
+     * Test the property 'rejectionCode'
+     */
+    @Test
+    public void rejectionCodeTest() {
+        assertThat(model.getRejectionCode(), instanceOf(String.class));
     }
 
 }

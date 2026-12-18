@@ -10,14 +10,14 @@
 |**businessAddress** | [**Address**](Address.md) |  |  [optional] |
 |**businessContact** | [**Contact**](Contact.md) |  |  [optional] |
 |**messageVolume** | **Integer** | Estimated monthly volume of messages from the toll-free number. |  [optional] |
-|**useCase** | **String** | The category of the use case. |  [optional] |
+|**useCase** | **String** | The category of the use case. Must be a single value that exactly matches one of the values returned by &#x60;GET /tollFreeVerification/useCases&#x60;. Starting February 2, 2027, requests with a value that is not on that list will be rejected. |  [optional] |
 |**useCaseSummary** | **String** | A general idea of the use case and customer. |  [optional] |
 |**productionMessageContent** | **String** | Example of message content. |  [optional] |
 |**optInWorkflow** | [**OptInWorkflow**](OptInWorkflow.md) |  |  [optional] |
 |**additionalInformation** | **String** | Any additional information. |  [optional] |
 |**isvReseller** | **String** | ISV name. |  [optional] |
-|**privacyPolicyUrl** | **String** | The Toll-Free Verification request privacy policy URL. |  [optional] |
-|**termsAndConditionsUrl** | **String** | The Toll-Free Verification request terms and conditions policy URL. |  [optional] |
+|**privacyPolicyUrl** | **String** | The Toll-Free Verification request privacy policy URL. This field will become required in February 2027. |  [optional] |
+|**termsAndConditionsUrl** | **String** | The Toll-Free Verification request terms and conditions policy URL. This field will become required in February 2027. |  [optional] |
 |**businessDba** | **String** | The company &#39;Doing Business As&#39;. |  [optional] |
 |**businessRegistrationNumber** | **String** | Government-issued business identifying number.  **As of October 19th, 2026 this field is required when &#x60;businessEntityType&#x60; is _not_ &#x60;SOLE_PROPRIETOR&#x60;. If this field is provided, &#x60;businessRegistrationType&#x60; and &#x60;businessRegistrationIssuingCountry&#x60; are also required.**  |  [optional] |
 |**businessRegistrationType** | **BusinessRegistrationTypeEnum** |  |  [optional] |

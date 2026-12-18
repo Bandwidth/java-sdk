@@ -18,6 +18,9 @@ import org.junit.jupiter.api.Test;
 import java.util.UUID;
 import com.bandwidth.sdk.model.BlockedWebhook;
 import com.bandwidth.sdk.model.TfvCallbackStatusEnum;
+import com.bandwidth.sdk.model.DecisionSourceEnum;
+import com.bandwidth.sdk.model.VerificationStatusEnum;
+import com.bandwidth.sdk.model.SubmissionStatusEnum;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.CoreMatchers.instanceOf;
@@ -30,6 +33,9 @@ public class BlockedWebhookTest {
             .accountId("accountId")
             .phoneNumber("phoneNumber")
             .status(TfvCallbackStatusEnum.VERIFIED)
+            .decisionSource(DecisionSourceEnum.BANDWIDTH)
+            .verificationStatus(VerificationStatusEnum.VERIFIED)
+            .submissionStatus(SubmissionStatusEnum.APPROVED)
             .internalTicketNumber(UUID.randomUUID().toString())
             .blocked(true)
             .blockedReason("blockedReason");
@@ -64,6 +70,30 @@ public class BlockedWebhookTest {
     @Test
     public void statusTest() {
         assertThat(model.getStatus(), instanceOf(TfvCallbackStatusEnum.class));
+    }
+
+    /**
+     * Test the property 'decisionSource'
+     */
+    @Test
+    public void decisionSourceTest() {
+        assertThat(model.getDecisionSource(), instanceOf(DecisionSourceEnum.class));
+    }
+
+    /**
+     * Test the property 'verificationStatus'
+     */
+    @Test
+    public void verificationStatusTest() {
+        assertThat(model.getVerificationStatus(), instanceOf(VerificationStatusEnum.class));
+    }
+
+    /**
+     * Test the property 'submissionStatus'
+     */
+    @Test
+    public void submissionStatusTest() {
+        assertThat(model.getSubmissionStatus(), instanceOf(SubmissionStatusEnum.class));
     }
 
     /**
