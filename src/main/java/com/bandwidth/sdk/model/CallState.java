@@ -14,6 +14,7 @@
 package com.bandwidth.sdk.model;
 
 import java.util.Objects;
+import com.bandwidth.sdk.model.AttestationLevelEnum;
 import com.bandwidth.sdk.model.CallDirectionEnum;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -100,6 +101,11 @@ public class CallState {
   @SerializedName(SERIALIZED_NAME_STIR_SHAKEN)
   @javax.annotation.Nullable
   private Map<String, String> stirShaken;
+
+  public static final String SERIALIZED_NAME_REQUESTED_ATTESTATION_LEVEL = "requestedAttestationLevel";
+  @SerializedName(SERIALIZED_NAME_REQUESTED_ATTESTATION_LEVEL)
+  @javax.annotation.Nullable
+  private AttestationLevelEnum requestedAttestationLevel;
 
   public static final String SERIALIZED_NAME_IDENTITY = "identity";
   @SerializedName(SERIALIZED_NAME_IDENTITY)
@@ -328,13 +334,32 @@ public class CallState {
   }
 
 
+  public CallState requestedAttestationLevel(@javax.annotation.Nullable AttestationLevelEnum requestedAttestationLevel) {
+    this.requestedAttestationLevel = requestedAttestationLevel;
+    return this;
+  }
+
+  /**
+   * The &#x60;requestedAttestationLevel&#x60; provided in the Create Call request or the [&#x60;&lt;Transfer&gt;&#x60;](/docs/voice/bxml/transfer) verb that created this call, if any. This is the level you requested, which can differ from the level the call is ultimately signed with.
+   * @return requestedAttestationLevel
+   */
+  @javax.annotation.Nullable
+  public AttestationLevelEnum getRequestedAttestationLevel() {
+    return requestedAttestationLevel;
+  }
+
+  public void setRequestedAttestationLevel(@javax.annotation.Nullable AttestationLevelEnum requestedAttestationLevel) {
+    this.requestedAttestationLevel = requestedAttestationLevel;
+  }
+
+
   public CallState identity(@javax.annotation.Nullable String identity) {
     this.identity = identity;
     return this;
   }
 
   /**
-   * The value of the &#x60;Identity&#x60; header from the inbound invite request. Only present for inbound calls and if the account is configured to forward this header.
+   * The &#x60;Identity&#x60; header value associated with the call. For inbound calls, this is the value of the &#x60;Identity&#x60; header from the inbound invite request, present only if the account is configured to forward this header. For outbound calls, this is the &#x60;identity&#x60; value provided in the Create Call request or the [&#x60;&lt;Transfer&gt;&#x60;](/docs/voice/bxml/transfer) verb that created this call, if any.
    * @return identity
    */
   @javax.annotation.Nullable
@@ -562,6 +587,7 @@ public class CallState {
         Objects.equals(this.direction, callState.direction) &&
         Objects.equals(this.state, callState.state) &&
         Objects.equals(this.stirShaken, callState.stirShaken) &&
+        Objects.equals(this.requestedAttestationLevel, callState.requestedAttestationLevel) &&
         Objects.equals(this.identity, callState.identity) &&
         Objects.equals(this.enqueuedTime, callState.enqueuedTime) &&
         Objects.equals(this.startTime, callState.startTime) &&
@@ -580,7 +606,7 @@ public class CallState {
 
   @Override
   public int hashCode() {
-    return Objects.hash(applicationId, accountId, callId, parentCallId, to, from, direction, state, stirShaken, identity, enqueuedTime, startTime, answerTime, endTime, disconnectCause, errorMessage, errorId, lastUpdate, additionalProperties);
+    return Objects.hash(applicationId, accountId, callId, parentCallId, to, from, direction, state, stirShaken, requestedAttestationLevel, identity, enqueuedTime, startTime, answerTime, endTime, disconnectCause, errorMessage, errorId, lastUpdate, additionalProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -603,6 +629,7 @@ public class CallState {
     sb.append("    direction: ").append(toIndentedString(direction)).append("\n");
     sb.append("    state: ").append(toIndentedString(state)).append("\n");
     sb.append("    stirShaken: ").append(toIndentedString(stirShaken)).append("\n");
+    sb.append("    requestedAttestationLevel: ").append(toIndentedString(requestedAttestationLevel)).append("\n");
     sb.append("    identity: ").append(toIndentedString(identity)).append("\n");
     sb.append("    enqueuedTime: ").append(toIndentedString(enqueuedTime)).append("\n");
     sb.append("    startTime: ").append(toIndentedString(startTime)).append("\n");
@@ -631,7 +658,7 @@ public class CallState {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("applicationId", "accountId", "callId", "parentCallId", "to", "from", "direction", "state", "stirShaken", "identity", "enqueuedTime", "startTime", "answerTime", "endTime", "disconnectCause", "errorMessage", "errorId", "lastUpdate"));
+    openapiFields = new HashSet<String>(Arrays.asList("applicationId", "accountId", "callId", "parentCallId", "to", "from", "direction", "state", "stirShaken", "requestedAttestationLevel", "identity", "enqueuedTime", "startTime", "answerTime", "endTime", "disconnectCause", "errorMessage", "errorId", "lastUpdate"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -674,6 +701,10 @@ public class CallState {
       }
       if ((jsonObj.get("state") != null && !jsonObj.get("state").isJsonNull()) && !jsonObj.get("state").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `state` to be a primitive type in the JSON string but got `%s`", jsonObj.get("state").toString()));
+      }
+      // validate the optional field `requestedAttestationLevel`
+      if (jsonObj.get("requestedAttestationLevel") != null && !jsonObj.get("requestedAttestationLevel").isJsonNull()) {
+        AttestationLevelEnum.validateJsonElement(jsonObj.get("requestedAttestationLevel"));
       }
       if ((jsonObj.get("identity") != null && !jsonObj.get("identity").isJsonNull()) && !jsonObj.get("identity").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `identity` to be a primitive type in the JSON string but got `%s`", jsonObj.get("identity").toString()));

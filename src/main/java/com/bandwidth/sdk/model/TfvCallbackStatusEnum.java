@@ -24,14 +24,16 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 
 /**
- * Gets or Sets tfvCallbackStatusEnum
+ * The status reported by the webhook.  &#x60;BW_VETTING_SUCCESS&#x60; means the verification submission has passed Bandwidth&#39;s vetting. **This value will be sent starting February 2, 2027.**
  */
 @JsonAdapter(TfvCallbackStatusEnum.Adapter.class)
 public enum TfvCallbackStatusEnum {
   
   VERIFIED("VERIFIED"),
   
-  UNVERIFIED("UNVERIFIED");
+  UNVERIFIED("UNVERIFIED"),
+  
+  BW_VETTING_SUCCESS("BW_VETTING_SUCCESS");
 
   private String value;
 

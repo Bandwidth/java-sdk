@@ -24,7 +24,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 
 /**
- * Gets or Sets tfvStatusEnum
+ * The status of the toll-free verification.  &#x60;BW_VETTING_SUCCESS&#x60; means the verification submission has passed Bandwidth&#39;s vetting. **This value will be returned starting February 2, 2027.**
  */
 @JsonAdapter(TfvStatusEnum.Adapter.class)
 public enum TfvStatusEnum {
@@ -33,7 +33,9 @@ public enum TfvStatusEnum {
   
   UNVERIFIED("UNVERIFIED"),
   
-  PENDING("PENDING");
+  PENDING("PENDING"),
+  
+  BW_VETTING_SUCCESS("BW_VETTING_SUCCESS");
 
   private String value;
 
