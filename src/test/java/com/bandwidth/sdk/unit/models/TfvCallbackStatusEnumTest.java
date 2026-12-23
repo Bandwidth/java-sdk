@@ -30,6 +30,7 @@ public class TfvCallbackStatusEnumTest {
     public void testTfvCallbackStatusEnum() {
         assertThat(TfvCallbackStatusEnum.VERIFIED.toString(), equalTo("VERIFIED"));
         assertThat(TfvCallbackStatusEnum.UNVERIFIED.toString(), equalTo("UNVERIFIED"));
+        assertThat(TfvCallbackStatusEnum.BW_VETTING_SUCCESS.toString(), equalTo("BW_VETTING_SUCCESS"));
     }
 
 }
