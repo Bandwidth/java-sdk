@@ -31,6 +31,7 @@ public class TfvStatusEnumTest {
         assertThat(TfvStatusEnum.VERIFIED.toString(), equalTo("VERIFIED"));
         assertThat(TfvStatusEnum.UNVERIFIED.toString(), equalTo("UNVERIFIED"));
         assertThat(TfvStatusEnum.PENDING.toString(), equalTo("PENDING"));
+        assertThat(TfvStatusEnum.BW_VETTING_SUCCESS.toString(), equalTo("BW_VETTING_SUCCESS"));
     }
 
 }

@@ -16,6 +16,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Map;
 import java.time.OffsetDateTime;
+import com.bandwidth.sdk.model.AttestationLevelEnum;
 import com.bandwidth.sdk.model.CallState;
 import com.bandwidth.sdk.model.CallDirectionEnum;
 
@@ -42,6 +43,7 @@ public class CallStateTest {
                     "attestationIndicator",
                     "originatingId",
                     "originatingId"))
+            .requestedAttestationLevel(AttestationLevelEnum.A)
             .identity("identity")
             .enqueuedTime(OffsetDateTime.now())
             .startTime(OffsetDateTime.now())
@@ -130,6 +132,14 @@ public class CallStateTest {
     @Test
     public void stirShakenTest() {
         assertThat(model.getStirShaken(), instanceOf(Map.class));
+    }
+
+    /**
+     * Test the property 'requestedAttestationLevel'
+     */
+    @Test
+    public void requestedAttestationLevelTest() {
+        assertThat(model.getRequestedAttestationLevel(), instanceOf(AttestationLevelEnum.class));
     }
 
     /**

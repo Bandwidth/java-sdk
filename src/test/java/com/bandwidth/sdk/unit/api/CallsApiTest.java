@@ -126,6 +126,7 @@ public class CallsApiTest {
         assertThat(response.getData().getDirection(), instanceOf(CallDirectionEnum.class));
         assertThat(response.getData().getState(), instanceOf(String.class));
         assertThat(response.getData().getStirShaken(), instanceOf(LinkedTreeMap.class));
+        assertThat(response.getData().getRequestedAttestationLevel(), instanceOf(AttestationLevelEnum.class));
         assertThat(response.getData().getIdentity(), instanceOf(String.class));
         assertThat(response.getData().getEnqueuedTime(), instanceOf(OffsetDateTime.class));
         assertThat(response.getData().getStartTime(), instanceOf(OffsetDateTime.class));
@@ -153,6 +154,7 @@ public class CallsApiTest {
         assertThat(response.getData().get(0).getDirection(), instanceOf(CallDirectionEnum.class));
         assertThat(response.getData().get(0).getState(), instanceOf(String.class));
         assertThat(response.getData().get(0).getStirShaken(), instanceOf(LinkedTreeMap.class));
+        assertThat(response.getData().get(0).getRequestedAttestationLevel(), instanceOf(AttestationLevelEnum.class));
         assertThat(response.getData().get(0).getIdentity(), instanceOf(String.class));
         assertThat(response.getData().get(0).getEnqueuedTime(), instanceOf(OffsetDateTime.class));
         assertThat(response.getData().get(0).getStartTime(), instanceOf(OffsetDateTime.class));
