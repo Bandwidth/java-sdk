@@ -32,6 +32,7 @@ public class SubmissionStatusEnumTest {
         assertThat(SubmissionStatusEnum.APPROVED.toString(), equalTo("APPROVED"));
         assertThat(SubmissionStatusEnum.REJECTED.toString(), equalTo("REJECTED"));
         assertThat(SubmissionStatusEnum.BW_VETTING_SUCCESS.toString(), equalTo("BW_VETTING_SUCCESS"));
+        assertThat(SubmissionStatusEnum.PARTNER_REVIEW.toString(), equalTo("PARTNER_REVIEW"));
     }
 
 }
