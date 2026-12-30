@@ -13,5 +13,7 @@
 
 * `BW_VETTING_SUCCESS` (value: `"BW_VETTING_SUCCESS"`)
 
+* `PARTNER_REVIEW` (value: `"PARTNER_REVIEW"`)
+
 
 
